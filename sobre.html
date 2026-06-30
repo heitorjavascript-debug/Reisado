@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Reisado na Educação - Cariri</title>
+    <style>
+        /* Cores inspiradas no Cariri e Reisado */
+        :root {
+            --cor-principal: #A04000; /* Terracota / Argila */
+            --cor-secundaria: #E67E22; /* Laranja Sol / Ouro do Reisado */
+            --cor-detalhe: #1E8449; /* Verde Araripe */
+            --cor-fundo: #FAFAFA; /* Off-white suave */
+            --cor-texto: #2C3E50; /* Cinza escuro legível */
+            --cor-card: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            padding-bottom: 30px;
+        }
+
+        /* Header Sensorial e Cultural */
+        header {
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 6px solid var(--cor-detalhe);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        
+            
+        }
+
+        header p {
+            color:rgba(255, 255, 255, 0.308);
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Container Principal */
+        .container {
+            width: 100%;
+            max-width: 600px; /* Perfeito para telas de celular */
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* Menu de Abas Otimizado para Dedos (Mobile) */
+        .abas-nav {
+            display: flex;
+            overflow-x: auto; /* Permite arrastar para o lado no celular se faltar espaço */
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            scrollbar-width: none; /* Esconde barra no Firefox */
+        }
+        
+        .abas-nav::-webkit-scrollbar {
+            display: none; /* Esconde barra no Chrome/Safari */
+        }
+
+        .aba-btn {
+            background-color: #EAECEE;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--cor-texto);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .aba-btn.ativa {
+            background-color: var(--cor-principal);
+            color: white;
+            box-shadow: 0 4px 8px rgba(160, 64, 0, 0.3);
+        }
+
+        /* Seções de Conteúdo */
+        .conteudo-secao {
+            display: none; /* Escondido por padrão */
+            background: var(--cor-card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .conteudo-secao.ativa {
+            display: block; /* Mostra apenas a ativa */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--cor-principal);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--cor-detalhe);
+            padding-left: 10px;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #4A5568;
+            text-align: justify;
+        }
+
+        /* Destaques Estilizados (Visual de Cordel/Terracota) */
+        .destaque-cultural {
+            background-color: #FDF2E9;
+            border: 1px dashed var(--cor-secundaria);
+            border-left: 5px solid var(--cor-secundaria);
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background-color: var(--cor-detalhe);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Rodapé Sutil */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+            color: #7F8C8D;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header style="align-items: center; display: flex; flex-direction: column; justify-content: center;">
+        <h1>O Reisado na Educação</h1>
+        <p>Saberes, Fazeres e Decolonialidade no Cariri</p>
+    </header>
+
+    <div class="container">
+        <nav class="abas-nav">
+            <button class="aba-btn ativa" onclick="mudarAba('projeto')">O Projeto</button>
+            <button class="aba-btn" onclick="mudarAba('karine')">Karine Teles</button>
+            <button class="aba-btn" onclick="mudarAba('ewelter')">Ewelter Rocha</button>
+            <button class="aba-btn" onclick="mudarAba('ppgartes')">PPGARTES</button>
+        </nav>
+
+        <section id="projeto" class="conteudo-secao ativa">
+            <h2>Resumo da Pesquisa</h2>
+            <p>O Reisado de Congo é um folguedo do Cariri cearense que contempla múltiplas linguagens artísticas, sendo a  música fundamental para seu enredo. A observação da atuação de Aldenir Aguiar, que há mais de 70 anos atua como Mestre em grupos de Reisado, motivou Karine Teles
+                a refletir sobre o campo da educação musical ativa em relação às práticas de transmissão do conhecimento musical no Reisado.
+                A pesquisa intitulada “Saberes e Fazeres Musicais do Reisado de Congo do Mestre Aldenir:
+                uma proposta decolonial para a educação musical ativa”, foi desenvolvida sob a orientação
+                do prof. Dr. Ewelter Rocha e está vinculada ao Programa de Mestrado em Artes do Instituto Federal do Ceará ( PPGARTES/IFCE).
+                Com o objetivo de elaborar uma proposta teórico-metodológica decolonial a partir dos processos de ensino e aprendizagem musical do referido brinquedo popular, a proposta considera as interfaces entre os elementos das abordagens ativas e os elementos do Reisado
+                de Congo, destacando a relação intrínseca entre música, corpo e movimento, assim como o diálogo entre as linguagens artísticas da música, dança, teatro e artes visuais.
+                A pesquisa apresenta um panorama das metodologias ativas, um quadro do ensino musical na cultura popular e os aspectos que envolvem a transmissão de saberes e fazeres no Reisado de Congo, considerando os conhecimentos incorporados no Mestre e nos brincantes.
+                Com uma abordagem etnográfica e pluriepistêmica, o trabalho destaca os papéis do Mestre e dos brincantes, dando lugar para que suas falas, cosmologias, epistemologias e metodologias sejam retratadas de maneira significativa em seus próprios relatos e práticas.
+                Além de ser uma pesquisa-ação-participativa, que leva em conta as vivências da autora como educadora musical em interlocução com a cultura popular.
+                 O referencial teórico se baseia nos atravessamentos entre os campos da educação musical, etnomusicologia e sociologia da educação musical.
+                Como produto artístico educacional, a autora desenvolveu o portal virtual “O Reisado na Educação”, que oferece propostas, atividades e recursos didáticos, bem como materiais artísticos.
+                Este portal visa enriquecer a educação musical, favorecendo a construção de um corpo teórico
+                e metodológico que reconheça os conhecimentos musicais representativos e identitários da cultura popular como referenciais. A iniciativa valoriza a integração entre música, cultura e ludicidade, permitindo que os educadores musicais incorporem, em sua formação, conteúdos artísticos, estéticos, éticos, para uma educação musical que seja decolonial, engajada e emancipadora. </p>
+            
+            <div class="destaque-cultural">
+                <strong>O Brinquedo Popular como Escola:</strong> A pesquisa cria uma ponte entre metodologias ativas e o Reisado, valorizando a conexão visceral entre música, corpo, dança, teatro e artes visuais.
+            </div>
+
+            <p>Com viés etnográfico e pluriepistêmico, o trabalho dá voz direta ao Mestre e aos brincantes, transformando suas cosmologias em base teórico-metodológica. Como fruto dessa ação, nasceu o portal <strong>“O Reisado na Educação”</strong>, ambiente virtual que disponibiliza recursos didáticos e artísticos para uma educação musical decolonial, lúdica e emancipatória.</p>
+        </section>
+
+        <section id="karine" class="conteudo-secao">
+            <span class="badge">Autora & Idealizadora</span>
+            <h2>Karine Teles</h2>
+
+
+<img src="https://static.wixstatic.com/media/a446cd_77a299c1904446238e928d4b139760b3~mv2.jpg/v1/crop/x_0,y_0,w_1099,h_899/fill/w_244,h_200,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_20200106_214124_706_edited.jpg" alt=""
+                
+                style=" width:100%;
+    max-width:1200px;
+    height:auto;
+    display:block;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 20px 60px rgba(0,0,0,.18);">
+<br>
+         
+            <p>Karine transforma a tradição viva em ferramentas pedagógicas para escolas básicas e de artes. É também a mente por trás do <strong>Espaço Som na Caixa Vivências Musicais</strong>, atuando ativamente com formações, consultorias e desenvolvimento de recursos educacionais.</p>
+            
+            <p>Karine é artista educadora, educadora musical, musicoterapeuta e pesquisadora da cultura popular do Cariri cearense. Desde a adolescência circula entre os terreiros e alpendres dos mestres e mestras da tradição caririense, mas foi na casa do Mestre Aldenir, um dos brincantes mais ativos da cultura dessa região encantada, que direcionou seus estudos ao Folguedo
+
+do Reisado de Congo.
+Sob o olhar amoroso do Mestre Aldenir aprendeu as primeiras peças, trupés e mergulhou
+
+no universo de um dos brinquedos populares mais presentes no sul do Ceará.
+O constante debruçar sobre os saberes e fazeres da tradição a despertou para a possível elaboração de práticas artísticas educacionais tendo o Reisado de Congo como referencial teórico e metodológico.
+Pautando seu fazer educacional nos elementos do Reisado de Congo, Karine tem idealizado
+
+e desenvolvido recursos, planos de ensino, formações, atividades e conteúdos direcionados
+
+à escola básica e escolas de artes, acreditando, sim, ser possível uma educação baseada nas matrizes e fontes das manifestações da cultura popular.
+Também Idealizou a proposta Som na Caixa Vivências Musicais que proporciona encontros, cuidado, desenvolvimento, estimulação e qualidade de vida por meio da música.
+
+É coordenadora do Espaço Som na Caixa. Mentora da Comunidade Som na Caixa.
+
+Professora da especialização em Musicoterapia no Instituto Graduale.
+
+Atua com formação, consultoria e desenvolvimento de recursos educacionais  e musicoterápicos.</p>
+
+
+               
+                
+                >
+
+        </section>
+
+        <section id="ewelter" class="conteudo-secao">
+            <span class="badge">Orientador</span>
+            <h2>Ewelter Rocha</h2>
+
+
+<img src="https://static.wixstatic.com/media/a446cd_8019e6969bdf42169552e8fe44190c5d~mv2.jpg/v1/crop/x_50,y_23,w_290,h_312/fill/w_207,h_223,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0391020001510450278_edited.jpg" alt=""
+ style=" width:100%;
+    max-width:1200px;
+    height:auto;
+    display:block;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 20px 60px rgba(0,0,0,.18);"> <br>
+
+            <p>Doutor em Antropologia Social (USP) e Mestre em Música (UFBA). É um pesquisador premiado nacional e internacionalmente (Prêmio Funarte e Concurso Silvio Romero), integrando núcleos de pesquisa em Antropologia Musical e Visual na USP.</p>
+            
+            <p>Docente na UECE e no IFCE, Ewelter dedica sua bagagem ao terceiro setor há uma década, coordenando projetos de forte impacto social e cultural como o <em>Musicalizando Sonhos</em> e a curadoria de espaços voltados à capacitação de artistas cearenses.</p>
+            <p>Ewelter Rocha é graduado em Música pela Universidade Estadual do Ceará, mestre em Música pela Universidade Federal da Bahia e doutor em Antropologia Social pela Universidade de São Paulo.
+
+É pesquisador da USP, integrando os grupos PAM – Pesquisa em Antropologia Musical e GRAVI – Grupo de Antropologia Visual. Sua dissertação de mestrado foi premiada no IV Concurso Latino-americano de Musicologia, em Santiago – Chile. Sua tese de doutorado foi contemplada com o Prêmio Funarte de Música Brasileira, havendo recebido também o primeiro lugar no prestigiado concurso Silvio Romero.
+
+É professor do Curso de Música da Universidade Estadual do Ceará e professor do Mestrado em Artes do Instituto Federal do Ceará.
+
+Há dez anos atua no terceiro setor desenvolvendo ações artísticas e formativas relativas ao ensino de arte em projetos sociais.
+
+É coordenador do projeto de extensão Musicalizando Sonhos (UECE) e coordenador artístico da Casa de Vovó Dedé. 
+
+É curador dos projetos Revelarte, Prosearte e Aralume, espaços de divulgação de obras literárias e musicais voltados para a divulgação e capacitação artistas cearenses.</p>
+
+
+                        
+
+</section>
+
+        <section id="ppgartes" class="conteudo-secao">
+            <h2>PPGARTES / IFCE</h2>
+            <p>O Programa de Pós-Graduação em Artes do IFCE oferece Mestrado Profissional focado na formação de docentes-artistas capazes de responder às demandas culturais contemporâneas e qualificar o Ensino de Arte no Ceará.</p>
+            
+            <div class="destaque-cultural">
+                <strong>Linhas de Pesquisa:</strong><br>
+                • <strong>Ensino e Aprendizagem em Artes:</strong> Teoria e prática voltadas à sala de aula.<br>
+                • <strong>Processos de Criação em Artes:</strong> Reflexões sobre a prática artística e demandas sociais.
+            </div>
+
+<img src="https://static.wixstatic.com/media/a446cd_ef8f139c538b4737bc8ab7bcd46ce5ca~mv2.png/v1/fill/w_146,h_103,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a8ec0f9c-0cbd-499c-a903-e034b8b8579e.png" alt="">
+<img src="https://static.wixstatic.com/media/a446cd_4ccb45d294c141feb67e89d37a12f692~mv2.png/v1/fill/w_133,h_63,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20PPGARTES%20_IFCE%20(1).png" alt="">
+        </section>
+    </div>
+
+    <footer >
+        <p>Portal O Reisado na Educação © 2026</p>
+    </footer>
+
+    <script>
+        function mudarAba(idSecao) {
+            // Remove a classe 'ativa' de todas as seções
+            document.querySelectorAll('.conteudo-secao').forEach(secao => {
+                secao.classList.remove('ativa');
+            });
+
+            // Remove a classe 'ativa' de todos os botões
+            document.querySelectorAll('.aba-btn').forEach(botao => {
+                botao.classList.remove('ativa');
+            });
+
+            // Ativa a seção e o botão correspondente
+            document.getElementById(idSecao).classList.add('ativa');
+            
+            // Encontra o botão clicado através do atributo onclick e adiciona a classe ativa
+            const botaoClicado = Array.from(document.querySelectorAll('.aba-btn')).find(btn => btn.getAttribute('onclick').includes(idSecao));
+            if (botaoClicado) {
+                botaoClicado.classList.add('ativa');
+            }
+        }
+    </script>
+</body>
+</html>
